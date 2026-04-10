@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Merva Tomas · Email Copy & Strategy for Coaches</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#B5485A;--rose-light:#F5E6E9;--rose-pale:#FDF5F6;--rose-dark:#7A2535;--blush:#E8C5CC;
+  --sage:#4A6741;--sage-light:#EAF0E8;
+  --ink:#1C1714;--ink-soft:#4D433F;--ink-muted:#9B8F8A;
+  --sand:#FAF7F4;--warm-white:#FEFCFA;
+  --border:rgba(28,23,20,0.10);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--sand);color:var(--ink);line-height:1.65;overflow-x:hidden}
+
+/* HERO */
+.hero{background:var(--ink);min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden}
+.hero-bg-mark{position:absolute;top:-60px;right:-80px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,0.05);pointer-events:none}
+.hero-bg-mark2{position:absolute;bottom:-120px;left:-100px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,0.04);pointer-events:none}
+.nav{padding:28px 72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.07)}
+.nav-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:rgba(255,252,250,0.9);letter-spacing:0.04em}
+.nav-tag{font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose)}
+.hero-body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 72px}
+.hero-overline{font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--rose);margin-bottom:32px;display:flex;align-items:center;gap:14px}
+.hero-overline::before,.hero-overline::after{content:'';display:block;width:36px;height:1px;background:var(--rose);opacity:0.6}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,88px);font-weight:500;line-height:1.05;color:#FEFCFA;margin-bottom:20px;max-width:780px}
+.hero-title em{font-style:italic;color:var(--blush)}
+.hero-sub{font-size:clamp(15px,1.6vw,18px);color:rgba(254,252,250,0.45);font-weight:300;max-width:520px;line-height:1.8;margin-bottom:52px}
+.hero-cta{display:inline-flex;align-items:center;gap:14px;background:var(--rose);color:#FEFCFA;font-family:'Jost',sans-serif;font-weight:600;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:18px 40px;text-decoration:none;transition:background 0.2s,transform 0.15s}
+.hero-cta:hover{background:#9E3A4D;transform:translateY(-2px)}
+.hero-cta svg{width:14px;height:14px;stroke:#FEFCFA;fill:none}
+.hero-footer{padding:32px 72px;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:center;gap:60px}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:500;color:#FEFCFA;display:block;line-height:1;margin-bottom:6px}
+.hero-stat-label{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(254,252,250,0.3)}
+
+/* KIT DIFFERENTIATOR */
+.kit-section{background:var(--rose-pale);border-top:1px solid rgba(181,72,90,0.12);border-bottom:1px solid rgba(181,72,90,0.12);padding:80px 72px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.kit-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.kit-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--rose)}
+.kit-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,2.5vw,40px);font-weight:500;line-height:1.15;color:var(--ink);margin-bottom:20px}
+.kit-section h2 em{font-style:italic;color:var(--rose)}
+.kit-section p{font-size:15px;color:var(--ink-soft);line-height:1.85;margin-bottom:14px}
+.kit-features{display:flex;flex-direction:column;gap:12px}
+.kit-feat{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;background:var(--warm-white);border:1px solid rgba(181,72,90,0.1)}
+.kit-feat-icon{width:34px;height:34px;background:var(--rose-light);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kit-feat-icon svg{width:15px;height:15px;stroke:var(--rose);fill:none}
+.kit-feat h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.kit-feat p{font-size:12px;color:var(--ink-muted);line-height:1.55;margin:0}
+
+/* ABOUT */
+.about{background:var(--warm-white);padding:100px 72px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-avatar{display:flex;flex-direction:column;align-items:center;gap:20px}
+.avatar-circle{width:200px;height:200px;border-radius:50%;background:var(--rose-light);border:3px solid var(--blush);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:500;color:var(--rose);letter-spacing:-2px}
+.avatar-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;text-align:center;color:var(--ink)}
+.avatar-role{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--rose);text-align:center;margin-top:-10px}
+.kit-badge{display:inline-flex;align-items:center;gap:8px;background:var(--sage-light);border:1px solid rgba(74,103,65,0.2);padding:10px 18px;font-size:12px;font-weight:600;color:var(--sage);letter-spacing:0.06em}
+.kit-badge svg{width:14px;height:14px;stroke:var(--sage);fill:none}
+.about-text .overline{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.about-text .overline::before{content:'';display:block;width:24px;height:1px;background:var(--rose)}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,2.6vw,42px);font-weight:500;line-height:1.15;margin-bottom:24px;color:var(--ink)}
+.about-text h2 em{font-style:italic;color:var(--rose)}
+.about-text p{font-size:15px;color:var(--ink-soft);line-height:1.85;margin-bottom:16px}
+
+
+
+/* PACKAGES */
+.packages{background:var(--warm-white);padding:100px 72px}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);margin-bottom:2px}
+.pkg-grid-bottom{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-top:none}
+.pkg{background:var(--sand);padding:36px 32px;position:relative}
+.pkg.featured{background:var(--ink);outline:2px solid var(--rose);outline-offset:-2px;z-index:1}
+.pkg-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--rose);color:#FEFCFA;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:5px 16px;white-space:nowrap}
+.pkg-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--ink);margin-bottom:6px;line-height:1.2}
+.pkg.featured .pkg-name{color:#FEFCFA}
+.pkg-intent{font-size:12px;color:var(--ink-muted);margin-bottom:20px;font-style:italic;line-height:1.5;min-height:36px}
+.pkg.featured .pkg-intent{color:rgba(254,252,250,0.4)}
+.pkg-price{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;color:var(--rose);line-height:1;margin-bottom:4px}
+.pkg-price span{font-size:22px;font-weight:400;vertical-align:top;margin-top:8px;display:inline-block}
+.pkg.featured .pkg-price{color:var(--blush)}
+.pkg-div{height:1px;background:var(--border);margin:20px 0}
+.pkg.featured .pkg-div{background:rgba(255,255,255,0.1)}
+.pkg-items{list-style:none;display:flex;flex-direction:column;gap:10px}
+.pkg-items li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-soft);line-height:1.45}
+.pkg.featured .pkg-items li{color:rgba(254,252,250,0.65)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--rose);flex-shrink:0;margin-top:5px}
+.pkg.featured .dot{background:var(--blush)}
+
+/* FAQ */
+.faq-section{background:var(--sand);padding:100px 72px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);margin-top:60px}
+.faq-item{background:var(--warm-white);padding:32px}
+.faq-q{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--ink);margin-bottom:12px;line-height:1.3}
+.faq-a{font-size:14px;color:var(--ink-soft);line-height:1.8}
+
+/* CTA */
+.cta-strip{background:var(--rose);padding:80px 72px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}
+.cta-strip h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3vw,46px);font-weight:500;color:#FEFCFA;line-height:1.2;max-width:600px}
+.cta-strip h2 em{font-style:italic;color:var(--rose-light)}
+.cta-block{display:flex;flex-direction:column;align-items:flex-end;gap:16px;flex-shrink:0}
+.cta-note{font-size:13px;color:rgba(254,252,250,0.6);text-align:right;line-height:1.6;max-width:240px}
+.cta-email-btn{display:inline-flex;align-items:center;gap:12px;background:#FEFCFA;color:var(--rose-dark);font-family:'Jost',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:18px 36px;text-decoration:none;transition:opacity 0.2s,transform 0.15s;white-space:nowrap}
+.cta-email-btn:hover{opacity:0.9;transform:translateY(-2px)}
+.cta-email-btn svg{width:14px;height:14px;stroke:var(--rose-dark);fill:none}
+
+footer{background:var(--ink);padding:32px 72px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer p{font-size:12px;color:rgba(254,252,250,0.25);line-height:1.7}
+footer a{color:rgba(254,252,250,0.45);text-decoration:none;font-size:12px;transition:color 0.2s}
+footer a:hover{color:var(--blush)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fu{opacity:0;animation:fadeUp 0.7s ease forwards}
+.d1{animation-delay:0.1s}.d2{animation-delay:0.25s}.d3{animation-delay:0.4s}
+
+@media(max-width:960px){
+  .nav,.hero-body,.hero-footer,.kit-section,.about,.testimonials,.packages,.faq-section,.cta-strip,footer{padding-left:40px;padding-right:40px}
+  .kit-section,.about{grid-template-columns:1fr;gap:48px}
+  .testi-grid,.pkg-grid,.pkg-grid-bottom,.faq-grid{grid-template-columns:1fr}
+  .cta-strip{grid-template-columns:1fr;gap:36px}
+  .cta-block{align-items:flex-start}
+  .cta-note{text-align:left}
+  .hero-footer{gap:32px;flex-wrap:wrap;justify-content:space-around}
+}
+@media(max-width:600px){
+  .nav,.hero-body,.hero-footer,.kit-section,.about,.testimonials,.packages,.faq-section,.cta-strip,footer{padding-left:24px;padding-right:24px}
+  .hero-footer{flex-direction:column;align-items:center;gap:24px}
+  .avatar-circle{width:140px;height:140px;font-size:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg-mark"></div>
+  <div class="hero-bg-mark2"></div>
+  <nav class="nav">
+    <span class="nav-name">Merva Tomas</span>
+    <span class="nav-tag">Email Copy & Strategy</span>
+  </nav>
+  <div class="hero-body">
+    <div class="hero-overline fu">For Coaches</div>
+    <h1 class="hero-title fu d1">Turn your list into your<br><em>most reliable sales channel.</em></h1>
+    <p class="hero-sub fu d2">I help coaches build their email list, nurture their subscribers, and launch their offers — all written with heart and built inside Kit.</p>
+    <a href="/cdn-cgi/l/email-protection#29444c5b5f485d4644485a4a46595048474d5a5d5b485d4c4e50694e44484045074a4644" class="hero-cta fu d3">
+      See the packages
+      <svg viewBox="0 0 14 14" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+    </a>
+  </div>
+  <div class="hero-footer">
+    <div class="hero-stat">
+      <span class="hero-stat-num">5</span>
+      <span class="hero-stat-label">Packages available</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">Kit</span>
+      <span class="hero-stat-label">Platform of choice</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">$97</span>
+      <span class="hero-stat-label">Starting price</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">Done<em style="font-style:italic;font-family:'Cormorant Garamond',serif"> for you</em></span>
+      <span class="hero-stat-label">Whole system built</span>
+    </div>
+  </div>
+</header>
+
+<!-- KIT DIFFERENTIATOR -->
+<section class="kit-section">
+  <div>
+    <div class="kit-eyebrow">Why this is different</div>
+    <h2>Most copywriters write the words.<br><em>I build the whole system inside Kit.</em></h2>
+    <p>After running Kit end-to-end for a coaching business — forms, tags, sequences, automations, and everything in between — I know what actually makes an email list work, not just what looks good in a doc.</p>
+    <p>You get copy that converts <em>and</em> a fully functional Kit account that runs on its own. No handoff. No figuring out the tech yourself. No wondering if it's actually set up right.</p>
+  </div>
+  <div class="kit-features">
+    <div class="kit-feat">
+      <div class="kit-feat-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <h4>Sequences & automations built in</h4>
+        <p>Your welcome flow, nurture sequence, and launch automation set up and tested inside Kit.</p>
+      </div>
+    </div>
+    <div class="kit-feat">
+      <div class="kit-feat-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z"/></svg>
+      </div>
+      <div>
+        <h4>Forms, tags & list segmentation</h4>
+        <p>The right people get the right emails — no blasting your whole list with something only half of them need.</p>
+      </div>
+    </div>
+    <div class="kit-feat">
+      <div class="kit-feat-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div>
+        <h4>Works while you're with clients</h4>
+        <p>Once it's built, your list is being nurtured automatically — even on your busiest days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-avatar">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+      <div class="avatar-circle">MT</div>
+      <div class="avatar-name">Merva Tomas</div>
+      <div class="avatar-role">Email Copywriter & Strategist</div>
+      <div class="kit-badge">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 012 2.18 2 2 0 014 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14v2.92z"/></svg>
+        Hands-on Kit experience
+      </div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="overline">About Merva</div>
+    <h2>I don't just write your emails.<br><em>I build the whole system.</em></h2>
+    <p>I'm an email copywriter and strategist who works exclusively with coaches. I came to this work after running the complete email operation for a coaching business — building sequences, managing Kit, writing every nurture email, and watching what actually moved subscribers toward buying.</p>
+    <p>That experience taught me something most copywriters miss: great copy without the right system behind it doesn't convert. So I build both. You get words that sound like you, automations that do the heavy lifting, and a list that's genuinely working for your business.</p>
+    <p>I work with coaches who are serious about email — whether they're starting from zero or ready to launch something. If that's you, I'd love to help.</p>
+  </div>
+</section>
+
+
+
+<!-- PACKAGES -->
+<section class="packages">
+  <div class="section-head">
+    <div class="overline-c">What I can do for you</div>
+    <h2>Choose where you are <em>right now.</em></h2>
+  </div>
+  <div class="pkg-grid">
+    <div class="pkg">
+      <div class="pkg-name">The List Builder</div>
+      <div class="pkg-intent">For coaches with no list yet who need a reason for people to join</div>
+      <div class="pkg-price"><span>$</span>97</div>
+      <div class="pkg-div"></div>
+      <ul class="pkg-items">
+        <li><span class="dot"></span>Lead magnet concept & copy: checklist, guide, or mini email course</li>
+        <li><span class="dot"></span>Opt-in page copy that converts visitors into subscribers</li>
+        <li><span class="dot"></span>Kit form setup, ready to collect from day one</li>
+      </ul>
+    </div>
+    <div class="pkg">
+      <div class="pkg-name">The Starter Package</div>
+      <div class="pkg-intent">For coaches just getting started with email</div>
+      <div class="pkg-price"><span>$</span>147</div>
+      <div class="pkg-div"></div>
+      <ul class="pkg-items">
+        <li><span class="dot"></span>Everything in The List Builder</li>
+        <li><span class="dot"></span>A welcome email that makes new subscribers feel they landed in the right place</li>
+        <li><span class="dot"></span>A survey email to find out exactly what they want to buy</li>
+        <li><span class="dot"></span>Basic Kit setup with list tagging</li>
+      </ul>
+    </div>
+    <div class="pkg">
+      <div class="pkg-name">The Nurture Package</div>
+      <div class="pkg-intent">For coaches who have a list but aren't sure what to send them</div>
+      <div class="pkg-price"><span>$</span>297</div>
+      <div class="pkg-div"></div>
+      <ul class="pkg-items">
+        <li><span class="dot"></span>A welcome sequence that turns new subscribers into warm, ready-to-buy leads</li>
+        <li><span class="dot"></span>A newsletter template you can reuse every single time</li>
+        <li><span class="dot"></span>Kit setup with forms, tags, and automation so everything runs itself</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pkg-grid-bottom">
+    <div class="pkg featured">
+      <div class="pkg-badge">Most popular</div>
+      <div class="pkg-name">The Launch Package</div>
+      <div class="pkg-intent">For coaches getting ready to sell something</div>
+      <div class="pkg-price"><span>$</span>497</div>
+      <div class="pkg-div"></div>
+      <ul class="pkg-items">
+        <li><span class="dot"></span>A complete launch sequence from warm-up to close, written around what you're selling and who you're selling it to</li>
+        <li><span class="dot"></span>A sales email that converts without feeling pushy</li>
+        <li><span class="dot"></span>Kit setup with the full launch automation built in</li>
+      </ul>
+    </div>
+    <div class="pkg">
+      <div class="pkg-name">The Full Experience</div>
+      <div class="pkg-intent">For coaches who want everything done for them</div>
+      <div class="pkg-price"><span>$</span>797</div>
+      <div class="pkg-div"></div>
+      <ul class="pkg-items">
+        <li><span class="dot"></span>Everything in The Launch Package</li>
+        <li><span class="dot"></span>Done-for-you newsletters that keep your list warm long after the launch</li>
+        <li><span class="dot"></span>Lead magnet included</li>
+        <li><span class="dot"></span>Kit account fully built and managed — no tech stress, ever</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-head">
+    <div class="overline-c">Common questions</div>
+    <h2>Before you reach out, <em>some answers.</em></h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-q">Do I need to already be on Kit?</div>
+      <div class="faq-a">No. If you're not on Kit yet, I'll get your account set up as part of the work. If you're on another platform, send me an email and we'll figure out what makes sense for your situation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long does it take?</div>
+      <div class="faq-a">Most packages are delivered within 5–10 business days. The Launch Package and Full Experience may take up to two weeks depending on scope. You'll get a clear timeline before we begin.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Will the emails actually sound like me?</div>
+      <div class="faq-a">Yes — that's a big part of what I do. Before I write anything, I ask about your voice, your audience, and how you naturally talk to people. The copy is built around you, not a template.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">I'm not sure which package I need. Can we talk first?</div>
+      <div class="faq-a">Absolutely. Just send me an email describing where you are and what you're trying to do. I'll let you know which package fits — and if none of them do exactly, I'll be honest about that too.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you offer revisions?</div>
+      <div class="faq-a">Yes. Every package includes a round of revisions so we can make sure everything feels right before anything goes live. Additional rounds can be arranged if needed.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What do you need from me to get started?</div>
+      <div class="faq-a">Mostly your time for a short kickoff conversation, access to your Kit account (if you have one), and answers to a few questions about your audience and offer. I keep the process as easy as possible on your end.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <h2>Ready to find out what your list <em>really wants?</em></h2>
+  <div class="cta-block">
+    <p class="cta-note">No pressure, just a conversation about which package fits where you are right now.</p>
+    <a href="/cdn-cgi/l/email-protection#6d00081f1b0c1902000c1e0e021d140c03091e191f0c19080a142d0a000c0401430e0200" class="cta-email-btn">
+      Send me an email
+      <svg viewBox="0 0 14 14" stroke-width="2.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 PurposePath Media · Merva Tomas · Email Copy & Strategy for Coaches</p>
+  <a h
